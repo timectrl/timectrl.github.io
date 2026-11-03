@@ -5,11 +5,11 @@
 graphical
 
 %pre
-VER="44"
+VER="45"
 #MIRROR_PREFIX="https://dl.fedoraproject.org/pub/fedora/linux/releases/${VER}" # 官方
-#MIRROR_PREFIX="https://download.fedoraproject.org/pub/fedora/linux/releases/${VER}" # mirror redirect
+MIRROR_PREFIX="https://download.fedoraproject.org/pub/fedora/linux/releases/${VER}" # mirror redirect
 #MIRROR_PREFIX="http://mirrors.tuna.tsinghua.edu.cn/fedora/releases/${VER}" # 清华大学
-MIRROR_PREFIX="http://mirrors.ustc.edu.cn/fedora/releases/${VER}" # 中国科学技术大学
+#MIRROR_PREFIX="http://mirrors.ustc.edu.cn/fedora/releases/${VER}" # 中国科学技术大学
 #MIRROR_PREFIX="http://mirror.sjtu.edu.cn/fedora/linux/releases/${VER}" # 上海交通大学
 #MIRROR_PREFIX="http://mirror.nju.edu.cn/fedora/releases/${VER}" # 南京大学
 #MIRROR_PREFIX="http://mirror.lzu.edu.cn/fedora/releases/${VER}" # 兰州大学
@@ -62,6 +62,7 @@ user --groups=wheel --name=user --password=$y$j9T$wHJ30tX9CtKAZQFPIxO2h.$HZ3sl1J
 
 #%post --log=/root/init.log
 %post
+fedora-third-party enable
 dnf -y install wget
 
 mkdir -p /root/.ssh
@@ -109,6 +110,8 @@ echo 'add_drivers+=" virtio_blk virtio_scsi virtio_net virtio_pci virtio_ring vi
 systemctl disable firewalld.service
 systemctl disable dnf-makecache.timer
 systemctl enable sshd.service
+systemctl stop dnf5daemon-server.service
+systemctl mask dnf5daemon-server.service
 
 dnf -y install https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-$(rpm -E %fedora).noarch.rpm https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-$(rpm -E %fedora).noarch.rpm
 dnf -y remove PackageKit* abrt*
